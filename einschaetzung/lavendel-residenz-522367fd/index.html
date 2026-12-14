@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ihre kurze Objekt-Einschätzung · Lavendel-Residenz</title>
+<style>
+  :root{
+    --navy:#101e3e;
+    --navy-2:#182540;
+    --navy-3:#172848;
+    --tuerkis:#64c3ef;
+    --tuerkis-hell:#9cdbff;
+    --weiss:#ffffff;
+    --grau:#edf2f5;
+    --text:#182540;
+    --gold:#ffcd52;
+    --wa-gruen:#09734d;
+    --wa-rand:#4fc18b;
+    --rahmen:#d7dfe6;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{-webkit-text-size-adjust:100%;}
+
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    color:var(--text);
+    background:var(--grau);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{max-width:100%;height:auto;display:block;}
+
+  a{color:var(--navy);}
+
+  /* ---------- Grundgerüst ---------- */
+  .seite{max-width:1040px;margin:0 auto;background:var(--weiss);}
+
+  .innen{
+    width:100%;
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  section{padding:40px 0;}
+
+  h1,h2,h3{line-height:1.2;margin:0 0 16px;}
+
+  h2{font-size:26px;color:var(--navy);}
+
+  p{margin:0 0 16px;}
+  p:last-child{margin-bottom:0;}
+
+  /* ---------- Kopf (navy) ---------- */
+  .kopf{
+    background:var(--navy);
+    text-align:center;
+    padding:28px 20px 22px;
+  }
+  .kopf-logo{
+    max-width:230px;
+    margin:0 auto;
+  }
+  .kopf-unterzeile{
+    color:var(--tuerkis-hell);
+    font-size:13px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    margin:14px 0 0;
+  }
+
+  /* ---------- Hero (navy) ---------- */
+  .hero{
+    background:var(--navy);
+    color:var(--weiss);
+    padding:10px 0 44px;
+  }
+  .hero .kicker{
+    display:inline-block;
+    color:var(--tuerkis);
+    font-size:14px;
+    font-weight:bold;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-size:30px;
+    color:var(--weiss);
+    margin:0 0 14px;
+  }
+  .hero-objekt{
+    font-size:19px;
+    color:var(--tuerkis-hell);
+    margin:0 0 26px;
+  }
+  .hero-objekt .name{color:var(--weiss);font-weight:bold;}
+  .hero-objekt .ort{color:var(--tuerkis-hell);}
+
+  .hero-bild-rahmen{
+    border:1px solid rgba(100,195,239,.35);
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--navy-2);
+  }
+  .hero-bild-rahmen img{width:100%;}
+  .hero-bild-rahmen{display:flex;justify-content:center;}
+  .hero-bild-rahmen img{width:auto;max-width:100%;max-height:440px;}
+  .hero-text{margin-bottom:22px;}
+  .bildunterschrift{
+    font-style:italic;
+    font-size:14px;
+    color:var(--tuerkis-hell);
+    margin:12px 2px 0;
+  }
+
+  /* ---------- Einleitung (weiß) ---------- */
+  .einleitung{background:var(--weiss);}
+  .anrede{font-size:18px;font-weight:bold;color:var(--navy);margin:0 0 12px;}
+  .einleitung-text p{font-size:17px;}
+
+  /* ---------- Punkte (hellgrau) ---------- */
+  .abschnitt-grau{background:var(--grau);}
+
+  .punkte{
+    list-style:none;
+    margin:0;
+    padding:0;
+    counter-reset:punkt;
+    display:grid;
+    gap:16px;
+  }
+  .punkt{
+    counter-increment:punkt;
+    position:relative;
+    background:var(--weiss);
+    border:1px solid var(--rahmen);
+    border-left:4px solid var(--tuerkis);
+    border-radius:10px;
+    padding:20px 22px 20px 64px;
+  }
+  .punkt::before{
+    content:counter(punkt);
+    position:absolute;
+    left:18px;
+    top:20px;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--navy);
+    color:var(--weiss);
+    font-weight:bold;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .punkt-titel{
+    font-size:18px;
+    color:var(--navy);
+    margin:0 0 6px;
+  }
+  .punkt p{margin:0;}
+
+  /* ---------- Vorgehen (weiß) ---------- */
+  .vorgehen{background:var(--weiss);}
+  .vorgehen-text p{font-size:17px;}
+
+  /* ---------- Angebot (Kasten, navy) ---------- */
+  .angebot-wrap{background:var(--grau);}
+  .angebot{
+    background:var(--navy);
+    color:var(--weiss);
+    border:1px solid var(--navy-3);
+    border-top:4px solid var(--tuerkis);
+    border-radius:12px;
+    padding:30px 28px;
+  }
+  .angebot h2{color:var(--tuerkis);margin-top:0;}
+  .angebot-liste{
+    list-style:none;
+    margin:0 0 4px;
+    padding:0;
+    display:grid;
+    gap:12px;
+  }
+  .angebot-liste li{
+    position:relative;
+    padding-left:34px;
+    font-size:17px;
+    color:var(--weiss);
+  }
+  .angebot-liste li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:4px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:var(--tuerkis);
+  }
+  .angebot-liste li::after{
+    content:"";
+    position:absolute;
+    left:6px;
+    top:9px;
+    width:9px;
+    height:5px;
+    border-left:2px solid var(--navy);
+    border-bottom:2px solid var(--navy);
+    transform:rotate(-45deg);
+  }
+  .angebot-text{
+    margin:18px 0 0;
+    color:var(--tuerkis-hell);
+    font-size:16px;
+  }
+
+  /* ---------- Team / Vertrauen (weiß) ---------- */
+  .team{background:var(--weiss);}
+  .team-grid{display:grid;gap:26px;align-items:start;}
+
+  .team-bild-rahmen{
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid var(--rahmen);
+  }
+  .team-bild-rahmen img{width:100%;}
+
+  .vertrauen{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:14px;
+  }
+  .vertrauen li{
+    display:flex;
+    flex-direction:column;
+    background:var(--grau);
+    border:1px solid var(--rahmen);
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  .vertrauen li strong{
+    font-size:17px;
+    color:var(--navy);
+  }
+  .vertrauen li span{
+    font-size:15px;
+    color:var(--text);
+  }
+  /* sparsames Gold: Sterne an der Bewertung (erstes Vertrauens-Element) */
+  .vertrauen li:first-child strong::after{
+    content:" \2605\2605\2605\2605\2605";
+    color:var(--gold);
+    letter-spacing:.04em;
+    font-size:15px;
+  }
+
+  /* ---------- Abschluss / CTA (navy) ---------- */
+  .cta{
+    background:var(--navy);
+    color:var(--weiss);
+    text-align:center;
+  }
+  .cta h2{color:var(--tuerkis);font-size:27px;}
+  .cta-frage{font-size:21px;color:var(--weiss);font-weight:bold;margin:0 0 24px;}
+
+  .cta-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:center;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:52px;
+    padding:14px 26px;
+    border-radius:8px;
+    font-size:17px;
+    font-weight:bold;
+    text-decoration:none;
+    border:2px solid transparent;
+  }
+  .btn-termin{
+    background:var(--tuerkis);
+    color:var(--navy);
+    border-color:var(--tuerkis);
+  }
+  .btn-termin:hover{background:var(--tuerkis-hell);border-color:var(--tuerkis-hell);}
+  .btn-whatsapp{
+    background:var(--wa-gruen);
+    color:var(--weiss);
+    border-color:var(--wa-rand);
+  }
+  .btn-whatsapp:hover{background:#0a855a;}
+
+  .cta-hinweis{
+    margin:22px 0 0;
+    font-size:15px;
+    color:var(--tuerkis-hell);
+  }
+
+  /* ---------- Fuß (hellgrau) ---------- */
+  .fuss{
+    background:var(--grau);
+    color:var(--text);
+    font-size:14px;
+    padding:30px 0 36px;
+  }
+  .fuss p{margin:0 0 10px;}
+  .fuss-firma{color:var(--navy);line-height:1.6;}
+  .fuss-links a{
+    color:var(--navy);
+    font-weight:bold;
+    text-decoration:underline;
+    margin-right:14px;
+    white-space:nowrap;
+  }
+  .fuss-hinweis{
+    color:#5b6b7a;
+    font-style:italic;
+    margin-top:14px;
+  }
+
+  /* ---------- Fokus-Stile (Barrierefreiheit) ---------- */
+  a:focus-visible,
+  .btn:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  /* ---------- Breiter Schirm (ab 760px) ---------- */
+  @media (min-width:760px){
+    section{padding:52px 0;}
+    .innen{padding:0 40px;}
+    .hero h1{font-size:40px;}
+    .hero .kicker{font-size:15px;}
+    h2{font-size:30px;}
+    .einleitung-text{max-width:760px;}
+    .vorgehen-text{max-width:760px;}
+
+    .punkte{grid-template-columns:1fr 1fr;}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+    .hero-text{margin-bottom:0;}
+    .hero-bild-rahmen img{max-height:560px;}
+
+    .team-grid{grid-template-columns:5fr 7fr;align-items:center;}
+    .vertrauen{grid-template-columns:1fr 1fr;}
+
+    .angebot{padding:38px 40px;}
+  }
+</style>
+</head>
+<body>
+<div class="seite">
+
+  <!-- 1. Kopf -->
+  <header class="kopf">
+    <img class="kopf-logo" src="../assets/logo-hell-auf-navy.png" alt="Fensterreinigung Professionell">
+    <p class="kopf-unterzeile">Persönliche Einschätzung</p>
+  </header>
+
+  <!-- 2. Hero -->
+  <section class="hero">
+    <div class="innen">
+      <div class="hero-grid"><div class="hero-text">
+      <span class="kicker">Für die Lavendel-Residenz</span>
+      <h1>Ihre kurze Objekt-Einschätzung</h1>
+      <p class="hero-objekt">
+        <span class="name">Lavendel-Residenz</span><br>
+        <span class="ort">Elbestraße 2, 14513 Teltow</span>
+      </p>
+      </div>
+      <figure class="hero-bild" style="margin:0;">
+        <div class="hero-bild-rahmen">
+          <img src="../assets/neu-steinreinigung-dampf-anthrazit.jpg" alt="Eigene Arbeit: Heißwasser-Flächenreinigung">
+        </div>
+        <figcaption class="bildunterschrift">Eigene Arbeit: Heißwasser-Flächenreinigung</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Anrede und Einleitung -->
+  <section class="einleitung">
+    <div class="innen">
+      <p class="anrede">Guten Tag Herr Dr. Gerl,</p>
+      <div class="einleitung-text"><p>Sie haben unsere E-Mail bekommen. Damit Sie sehen, was wir meinen, haben wir uns Ihre Residenz auf Ihrer Website und Ihren Fotos genauer angesehen. Das Ergebnis steht hier in wenigen Punkten.</p><p>Hinter der historischen Fassade einer ehemaligen Seifen- und Parfümfabrik wohnen heute Seniorinnen und Senioren. Der gemütliche Innenhof lädt, wie Sie schreiben, zum Verweilen ein. Auf dem Foto Ihres Innenhofs sieht man den Springbrunnen mit dem Rosenbeet und die Holzbänke, die gepflasterten Wege laufen im Bogen um den Brunnen.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Was uns aufgefallen ist -->
+  <section class="abschnitt-grau">
+    <div class="innen">
+      <h2>Was uns an Ihrem Objekt aufgefallen ist</h2>
+      <ol class="punkte"><li class="punkt"><h3 class="punkt-titel">Innenhof</h3><p>Die gepflasterten Bogenwege rund um den Brunnen sind die Flächen, die Bewohner und Besucher täglich nutzen, oft mit Rollator oder Rollstuhl.</p></li><li class="punkt"><h3 class="punkt-titel">Sicherheit</h3><p>Wo Wege im Schatten liegen, kann sich Grünbelag festsetzen. Heißwasser löst ihn schonend.</p></li><li class="punkt"><h3 class="punkt-titel">Eingang</h3><p>Das Glas am Hofeingang und die Fenster zum Hof prägen den ersten Eindruck, dahinter steht die rote Klinkerfassade.</p></li><li class="punkt"><h3 class="punkt-titel">Ablauf</h3><p>Wir arbeiten abschnittsweise, damit der Hof für Ihre Bewohner nutzbar bleibt.</p></li></ol>
+    </div>
+  </section>
+
+  <!-- 5. Wie wir vorgehen würden -->
+  <section class="vorgehen">
+    <div class="innen">
+      <h2>Wie wir vorgehen würden</h2>
+      <div class="vorgehen-text"><p>Pflaster, Platten und Stufen reinigen wir mit heißem Wasser und geregeltem Druck. Die Wärme löst Moos, Grünbelag und festsitzenden Schmutz, und der Stein wird geschont. Wir arbeiten abschnittsweise, damit die Wege frei bleiben.</p><p>Das Glas am Eingang und die Fenster zum Hof ziehen wir innen streifenfrei ab. Außen arbeiten wir mit aufbereitetem Reinwasser und Teleskopstangen vom Boden aus, je nach Objekt bis rund 19 Metern Arbeitshöhe.</p><p>Die Zeiten stimmen wir vorher mit Ihnen ab. Die Fenster gehen auch im Winter, die Steinflächen machen wir, sobald es frostfrei ist.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Risikofreies Angebot -->
+  <section class="angebot-wrap">
+    <div class="innen">
+      <div class="angebot">
+        <h2>Ihr risikofreies Angebot</h2>
+        <ul class="angebot-liste"><li>Die Einschätzung ist kostenlos.</li><li>Die Begehung vor Ort kostet Sie nichts. Danach bekommen Sie ein Angebot zum Festpreis, Stein und Glas einzeln aufgeschlüsselt.</li><li>Eine Probefläche auf dem Pflaster ist nach Absprache möglich. So sehen Sie das Ergebnis, bevor Sie entscheiden.</li><li>Kein Vertrag und keine Verpflichtung. Sie müssen nichts tun. Wenn Sie möchten, antworten Sie kurz auf unsere E-Mail oder schreiben uns per WhatsApp.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Wer bei Ihnen vorbeikommt -->
+  <section class="team">
+    <div class="innen">
+      <h2>Wer bei Ihnen vorbeikommt</h2>
+      <div class="team-grid">
+        <div class="team-bild-rahmen">
+          <img src="../assets/neu-portraet-benjamin-und-annabell-9.jpg" alt="Benjamin O. Giese und Annabell Schöne">
+        </div>
+        <div><ul class="vertrauen"><li><span class="sterne" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong><span>aus 212 Google-Bewertungen</span></li><li><strong>Benjamin O. Giese und Annabell Schöne</strong><span>Inhabergeführt, der Chef arbeitet selbst mit</span></li><li><strong>Gegründet 2019 in Stahnsdorf</strong><span>für Potsdam, Berlin und den Brandenburger Speckgürtel</span></li><li><strong>Elektro-Transporter</strong><span>leise und ohne Abgase vor Ihrer Tür</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Abschluss und Buttons -->
+  <section class="cta">
+    <div class="innen">
+      <p class="cta-frage">Dürfen wir kurz bei Ihnen vorbeikommen?</p>
+      <div class="cta-buttons">
+        <a class="btn btn-termin" href="mailto:info@fensterreinigung-professionell.de?subject=Termin%20zur%20Objekt-Einsch%C3%A4tzung%3A%20Lavendel-Residenz&amp;body=Guten%20Tag%2C%0A%0Awir%20m%C3%B6chten%20einen%20Termin%20zur%20Begehung%20vereinbaren.%20Es%20geht%20um%3A%20Lavendel-Residenz.%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">Termin vereinbaren</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/4915256627004">WhatsApp: 01525 6627004</a>
+      </div>
+      <p class="cta-hinweis">Oder antworten Sie einfach auf unsere E-Mail.</p>
+    </div>
+  </section>
+
+  <!-- 9. Fuß -->
+  <footer class="fuss">
+    <div class="innen">
+      <p class="fuss-firma">
+        Fensterreinigung Professionell · Benjamin O. Giese · c/o GAM Management ·
+        Pappelallee 64 · 10437 Berlin · USt-IdNr. DE292624612
+      </p>
+      <p class="fuss-links">
+        <a href="https://www.fensterreinigung-professionell.de" rel="noopener">Unser Betrieb</a>
+        <a href="https://www.fensterreinigung-professionell.de/mein-impressum" rel="noopener">Impressum</a>
+        <a href="https://www.fensterreinigung-professionell.de/datenschutzerklaerung" rel="noopener">Datenschutz</a>
+      </p>
+      <p class="fuss-hinweis">
+        Diese Seite ist persönlich für Sie erstellt und wird nicht in Suchmaschinen angezeigt.
+      </p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
